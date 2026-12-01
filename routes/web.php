@@ -1,0 +1,45 @@
+<?php
+
+use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\CompraController;
+use App\Http\Controllers\ContactoController;
+use App\Http\Controllers\PecaController;
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
+
+// Gestão (apenas administradores)
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('categorias', CategoriaController::class)
+        ->parameters(['categorias' => 'categoria'])
+        ->except(['index', 'show']);
+
+    Route::resource('pecas', PecaController::class)
+        ->parameters(['pecas' => 'peca'])
+        ->except(['index', 'show']);
+});
+
+// Área pública
+Route::redirect('/', '/pecas');
+Route::get('/categorias', [CategoriaController::class, 'index'])->name('categorias.index');
+Route::get('/categorias/{categoria}', [CategoriaController::class, 'show'])->name('categorias.show');
+Route::get('/pecas', [PecaController::class, 'index'])->name('pecas.index');
+Route::get('/pecas/{peca}', [PecaController::class, 'show'])->name('pecas.show');
+Route::get('/contactos', [ContactoController::class, 'index'])->name('contactos');
+Route::post('/contactos', [ContactoController::class, 'enviar'])
+    ->middleware('throttle:5,1')->name('contactos.enviar');
+
+// Utilizadores autenticados
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware('auth')->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/compras', [CompraController::class, 'index'])->name('compras.index');
+    Route::post('/pecas/{peca}/comprar', [CompraController::class, 'store'])->name('compras.store');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';
