@@ -61,7 +61,19 @@ class LojaTest extends TestCase
 
         $this->get("/pecas?categoria={$categoria->id}&ordenar=preco&direcao=desc")
             ->assertOk()
-            ->assertViewHas('pecas', fn ($p) => $p->pluck('referencia')->all() === ['FIL-002', 'FIL-001']);
+            ->assertViewHas('pecas', fn ($p) => $p->pluck('referencia')->all() === ['FIL-004', 'FIL-003', 'FIL-002', 'FIL-001']);
+    }
+
+    public function test_filtros_combinados(): void
+    {
+        $this->get('/pecas?marca=Brembo&ordenar=preco')
+            ->assertViewHas('pecas', fn ($p) => $p->pluck('referencia')->all() === ['TRV-003', 'TRV-002']);
+
+        $this->get('/pecas?pesquisa=Golf&preco_min=50&preco_max=60&em_stock=1')
+            ->assertViewHas('pecas', fn ($p) => $p->pluck('referencia')->all() === ['SUS-002']);
+
+        $this->get('/pecas?preco_min=abc&pesquisa=inexistente')
+            ->assertOk()->assertSee('0 peças encontradas');
     }
 
     public function test_gestao_reservada_a_administradores(): void
@@ -119,10 +131,10 @@ class LojaTest extends TestCase
     {
         $this->actingAs($this->admin());
 
-        $this->post('/admin/categorias', ['nome' => 'Motor'])->assertSessionHasNoErrors();
-        $categoria = Categoria::where('nome', 'Motor')->firstOrFail();
+        $this->post('/admin/categorias', ['nome' => 'Carroçaria'])->assertSessionHasNoErrors();
+        $categoria = Categoria::where('nome', 'Carroçaria')->firstOrFail();
         $this->get("/admin/categorias/{$categoria->id}/edit")->assertOk();
-        $this->put("/admin/categorias/{$categoria->id}", ['nome' => 'Motores'])->assertSessionHasNoErrors();
+        $this->put("/admin/categorias/{$categoria->id}", ['nome' => 'Vidros'])->assertSessionHasNoErrors();
         $this->delete("/admin/categorias/{$categoria->id}")->assertRedirect('/categorias');
         $this->assertNull($categoria->fresh());
 

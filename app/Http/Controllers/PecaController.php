@@ -15,17 +15,39 @@ class PecaController extends Controller
         $ordenar = $request->query('ordenar') === 'preco' ? 'preco' : 'nome';
         $direcao = $request->query('direcao') === 'desc' ? 'desc' : 'asc';
 
+        // Filtros de pesquisa: todos são opcionais e podem ser combinados
+        $filtros = [
+            'pesquisa' => trim((string) $request->query('pesquisa')),
+            'categoria' => $request->integer('categoria') ?: null,
+            'marca' => (string) $request->query('marca'),
+            'preco_min' => is_numeric($request->query('preco_min')) ? $request->query('preco_min') : null,
+            'preco_max' => is_numeric($request->query('preco_max')) ? $request->query('preco_max') : null,
+            'em_stock' => $request->boolean('em_stock') ? 1 : null,
+        ];
+
         $pecas = Peca::with('categoria')
-            ->when($request->filled('categoria'), function ($query) use ($request) {
-                $query->where('categoria_id', $request->integer('categoria'));
+            ->when($filtros['pesquisa'] !== '', function ($query) use ($filtros) {
+                $termo = '%'.$filtros['pesquisa'].'%';
+                $query->where(function ($q) use ($termo) {
+                    $q->where('nome', 'like', $termo)
+                        ->orWhere('referencia', 'like', $termo)
+                        ->orWhere('compatibilidade', 'like', $termo);
+                });
             })
+            ->when($filtros['categoria'], fn ($query, $categoria) => $query->where('categoria_id', $categoria))
+            ->when($filtros['marca'] !== '', fn ($query) => $query->where('marca', $filtros['marca']))
+            ->when($filtros['preco_min'] !== null, fn ($query) => $query->where('preco', '>=', $filtros['preco_min']))
+            ->when($filtros['preco_max'] !== null, fn ($query) => $query->where('preco', '<=', $filtros['preco_max']))
+            ->when($filtros['em_stock'], fn ($query) => $query->where('stock', '>', 0))
             ->orderBy($ordenar, $direcao)
             ->paginate(9)
             ->withQueryString();
 
         $categorias = Categoria::orderBy('nome')->get();
 
-        return view('pecas.index', compact('pecas', 'categorias', 'ordenar', 'direcao'));
+        $marcas = Peca::select('marca')->distinct()->orderBy('marca')->pluck('marca');
+
+        return view('pecas.index', compact('pecas', 'categorias', 'marcas', 'filtros', 'ordenar', 'direcao'));
     }
 
     public function show(Peca $peca)

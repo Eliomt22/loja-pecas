@@ -1,3 +1,89 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Tema visual: contornos escuros, sombras sólidas e títulos condensados */
+body {
+    background-image: repeating-linear-gradient(105deg, transparent 0 70px, rgb(255 255 255 / 0.14) 70px 140px);
+    background-attachment: fixed;
+}
+
+h1, h2, h3 {
+    @apply font-display italic uppercase;
+    font-weight: 800 !important;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+}
+
+main h1 {
+    font-size: 2.75rem !important;
+    line-height: 1.1 !important;
+}
+main h3 {
+    font-size: 1.5rem !important;
+    line-height: 1.15 !important;
+}
+
+/* Cartões e painéis */
+.bg-white.rounded-lg {
+    background-color: #dcdde0;
+    border: 2px solid #0b0b0d;
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 #0b0b0d;
+}
+
+/* Botões */
+a.rounded, button.rounded, button.rounded-md, .nav-chip {
+    @apply font-display italic uppercase;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    border: 2px solid #0b0b0d;
+    border-radius: 11px;
+    box-shadow: 3px 3px 0 #0b0b0d;
+    transition: transform 0.1s, box-shadow 0.1s, background-color 0.1s;
+}
+
+a.rounded:hover, button.rounded:hover, button.rounded-md:hover, .nav-chip:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 #0b0b0d;
+}
+
+a.rounded:active, button.rounded:active, button.rounded-md:active, .nav-chip:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #0b0b0d;
+}
+
+a.rounded.bg-white { background-color: #dcdde0; }
+
+.nav-chip {
+    padding: 0.35rem 0.8rem;
+    background-color: #dcdde0;
+    color: #0b0b0d;
+}
+
+.nav-chip-red { background-color: #d81b55; color: #fff; }
+
+/* Campos de formulário */
+input:not([type="checkbox"]):not([type="file"]):not([type="hidden"]), select, textarea {
+    background-color: #fff;
+    border: 2px solid #0b0b0d !important;
+    border-radius: 10px !important;
+}
+
+input:focus, select:focus, textarea:focus {
+    --tw-ring-color: #d81b55 !important;
+}
+
+/* Peça em destaque */
+.destaque {
+    border: 3px solid #0b0b0d;
+    border-radius: 18px;
+    box-shadow: 6px 6px 0 #0b0b0d;
+}
+
+.destaque h2 {
+    font-size: clamp(2rem, 8vw, 3rem);
+    line-height: 1.1;
+    margin: 0.4rem 0 0.2rem;
+}
