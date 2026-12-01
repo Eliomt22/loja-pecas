@@ -28,8 +28,16 @@ class ImagemService
         // Assinatura: parâmetros por ordem alfabética seguidos do segredo
         $assinatura = sha1("folder={$parametros['folder']}&timestamp={$parametros['timestamp']}{$config['api_secret']}");
 
+        // No Windows, o PHP pode não ter a lista de certificados configurada:
+        // usa-se a do sistema operativo (a verificação SSL continua ativa).
+        $opcoes = [];
+        if (PHP_OS_FAMILY === 'Windows' && defined('CURLSSLOPT_NATIVE_CA')) {
+            $opcoes['curl'] = [CURLOPT_SSL_OPTIONS => CURLSSLOPT_NATIVE_CA];
+        }
+
         try {
             $resposta = Http::timeout(30)
+                ->withOptions($opcoes)
                 ->attach('file', file_get_contents($ficheiro->getRealPath()), $ficheiro->getClientOriginalName())
                 ->post("https://api.cloudinary.com/v1_1/{$config['cloud_name']}/image/upload", $parametros + [
                     'api_key' => $config['api_key'],
