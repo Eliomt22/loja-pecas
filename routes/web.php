@@ -3,12 +3,17 @@
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\CompraController;
 use App\Http\Controllers\ContactoController;
+use App\Http\Controllers\PainelController;
 use App\Http\Controllers\PecaController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 // Gestão (apenas administradores)
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [PainelController::class, 'admin'])->name('painel');
+    Route::get('/pecas', [PainelController::class, 'pecas'])->name('pecas.index');
+    Route::get('/compras', [PainelController::class, 'compras'])->name('compras');
+
     Route::resource('categorias', CategoriaController::class)
         ->parameters(['categorias' => 'categoria'])
         ->except(['index', 'show']);
@@ -29,9 +34,7 @@ Route::post('/contactos', [ContactoController::class, 'enviar'])
     ->middleware('throttle:5,1')->name('contactos.enviar');
 
 // Utilizadores autenticados
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware('auth')->name('dashboard');
+Route::get('/dashboard', [PainelController::class, 'index'])->middleware('auth')->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/compras', [CompraController::class, 'index'])->name('compras.index');

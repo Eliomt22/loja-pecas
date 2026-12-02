@@ -54,7 +54,14 @@ class PecaController extends Controller
     {
         $peca->load('categoria');
 
-        return view('pecas.show', compact('peca'));
+        // Outras peças da mesma categoria (relação 1 para muitos)
+        $relacionadas = Peca::where('categoria_id', $peca->categoria_id)
+            ->whereKeyNot($peca->id)
+            ->inRandomOrder()
+            ->take(3)
+            ->get();
+
+        return view('pecas.show', compact('peca', 'relacionadas'));
     }
 
     public function create()

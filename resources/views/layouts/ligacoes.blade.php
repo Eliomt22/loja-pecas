@@ -6,8 +6,12 @@
     <a href="{{ route('login') }}" class="nav-chip">Entrar</a>
     <a href="{{ route('register') }}" class="nav-chip nav-chip-red">Registar</a>
 @else
-    @if (! Auth::user()->is_admin)
-        <a href="{{ route('compras.index') }}" class="nav-chip">As minhas compras</a>
+    @if (Auth::user()->is_admin)
+        <a href="{{ route('admin.painel') }}" class="nav-chip {{ request()->routeIs('admin.painel') ? 'nav-chip-red' : '' }}">Painel</a>
+        <a href="{{ route('admin.pecas.index') }}" class="nav-chip {{ request()->routeIs('admin.pecas.*') ? 'nav-chip-red' : '' }}">Gerir peças</a>
+        <a href="{{ route('admin.compras') }}" class="nav-chip {{ request()->routeIs('admin.compras') ? 'nav-chip-red' : '' }}">Compras</a>
+    @else
+        <a href="{{ route('compras.index') }}" class="nav-chip {{ request()->routeIs('compras.*') ? 'nav-chip-red' : '' }}">As minhas compras</a>
     @endif
     <a href="{{ route('profile.edit') }}" class="nav-chip">{{ Auth::user()->name }}</a>
     <form method="POST" action="{{ route('logout') }}">

@@ -54,4 +54,13 @@
             @endif
         </div>
     </div>
+
+    @if ($relacionadas->isNotEmpty())
+        <h2 class="mt-12 mb-6 text-3xl">Mais em {{ $peca->categoria->nome }}</h2>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            @foreach ($relacionadas as $relacionada)
+                <x-cartao-peca :peca="$relacionada" />
+            @endforeach
+        </div>
+    @endif
 </x-app-layout>

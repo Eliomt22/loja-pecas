@@ -1,5 +1,5 @@
 <x-app-layout>
-    <h1 class="text-2xl font-bold mb-6">As minhas compras</h1>
+    <h1 class="mb-6">As minhas compras</h1>
 
     <div class="space-y-4">
         @forelse ($compras as $compra)

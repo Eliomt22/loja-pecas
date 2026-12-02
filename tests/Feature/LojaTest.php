@@ -169,4 +169,24 @@ class LojaTest extends TestCase
         $this->post('/contactos', ['nome' => 'Ana', 'email' => 'ana@example.com', 'mensagem' => 'Mensagem de teste.'])
             ->assertSessionHas('sucesso');
     }
+
+    public function test_paineis_de_administracao_e_cliente(): void
+    {
+        $this->get('/admin')->assertRedirect('/login');
+        $this->actingAs($this->cliente())->get('/admin')->assertForbidden();
+        $this->get('/dashboard')->assertOk()->assertSee('Compras efetuadas');
+
+        $this->actingAs($this->admin())->get('/dashboard')->assertRedirect('/admin');
+        $this->get('/admin')->assertOk()->assertSee('Painel de administração');
+        $this->get('/admin/pecas?pesquisa=Brembo')->assertOk()->assertSee('TRV-002')->assertDontSee('FIL-001');
+        $this->get('/admin/pecas?stock_baixo=1')->assertOk()->assertSee('Não foram encontradas peças.');
+        $this->get('/admin/compras')->assertOk();
+    }
+
+    public function test_detalhe_mostra_pecas_relacionadas(): void
+    {
+        $peca = Peca::where('referencia', 'TRV-001')->first();
+
+        $this->get("/pecas/{$peca->id}")->assertOk()->assertSee('Mais em Travões');
+    }
 }

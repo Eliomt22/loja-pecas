@@ -25,12 +25,24 @@ main h3 {
 }
 
 /* Cartões e painéis */
-.bg-white.rounded-lg {
+.bg-white.rounded-lg,
+.bg-white.shadow {
     background-color: #dcdde0;
     border: 2px solid #0b0b0d;
     border-radius: 16px;
     box-shadow: 4px 4px 0 #0b0b0d;
 }
+
+/* Tabelas */
+table th {
+    @apply font-display italic uppercase;
+    background-color: #0b0b0d;
+    color: #fff;
+    padding: 0.6rem 0.9rem;
+    letter-spacing: 0.03em;
+}
+
+table td { padding: 0.6rem 0.9rem; border-top: 2px solid #0b0b0d; }
 
 /* Botões */
 a.rounded, button.rounded, button.rounded-md, .nav-chip {
@@ -57,7 +69,8 @@ a.rounded:active, button.rounded:active, button.rounded-md:active, .nav-chip:act
 a.rounded.bg-white { background-color: #dcdde0; }
 
 .nav-chip {
-    padding: 0.35rem 0.8rem;
+    padding: 0.3rem 0.65rem;
+    white-space: nowrap;
     background-color: #dcdde0;
     color: #0b0b0d;
 }
