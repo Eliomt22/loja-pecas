@@ -5,11 +5,14 @@ Projeto individual da unidade curricular de Aplicações Centradas em Redes. Apl
 ## Funcionalidades
 
 - Listagem e detalhe públicos de peças e categorias
-- Pesquisa, filtro por categoria, ordenação ascendente/descendente e paginação
+- Pesquisa por texto, filtros por categoria, marca, preço e stock, ordenação ascendente/descendente e paginação
+- Peças relacionadas da mesma categoria no detalhe de cada peça
 - Destaque aleatório de uma peça nas páginas públicas
 - Autenticação com Laravel Breeze
 - Utilizadores autenticados podem comprar peças e consultar as suas compras
 - Administradores gerem peças e categorias (não efetuam compras)
+- Painel de administração com estatísticas, alertas de stock baixo, listagem de peças e compras dos clientes
+- Painel do cliente com resumo das suas compras
 - Imagens por URL ou por upload (Cloudinary)
 - Página de contactos com formulário
 - Interface em português, adaptada a diferentes tamanhos de ecrã
