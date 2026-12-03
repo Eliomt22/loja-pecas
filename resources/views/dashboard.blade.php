@@ -30,6 +30,7 @@
 
     <div class="mt-8 flex flex-wrap gap-3">
         <a href="{{ route('pecas.index') }}" class="rounded bg-red-600 text-white px-4 py-2">Ver peças</a>
+        <a href="{{ route('vender.create') }}" class="rounded bg-white px-4 py-2">Publicar peça</a>
         <a href="{{ route('profile.edit') }}" class="rounded bg-white px-4 py-2">O meu perfil</a>
     </div>
 </x-app-layout>

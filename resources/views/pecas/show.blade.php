@@ -11,6 +11,7 @@
         <div>
             <h1 class="text-3xl font-bold">{{ $peca->nome }}</h1>
             <a href="{{ route('categorias.show', $peca->categoria) }}" class="text-red-600 underline">{{ $peca->categoria->nome }}</a>
+            <p class="text-sm">Vendido por {{ $peca->user?->name ?? 'Loja de Peças' }}</p>
             <p class="mt-4 text-3xl font-bold">{{ number_format($peca->preco, 2, ',', ' ') }} €</p>
 
             <dl class="mt-4 space-y-1">
@@ -25,7 +26,9 @@
             @guest
                 <a href="{{ route('login') }}" class="mt-6 inline-block rounded bg-red-600 text-white px-4 py-2">Entrar para comprar</a>
             @else
-                @if (! auth()->user()->is_admin)
+                @if (! auth()->user()->is_admin && $peca->user_id === auth()->id())
+                    <p class="mt-6 font-semibold">Esta peça é sua.</p>
+                @elseif (! auth()->user()->is_admin)
                     @if ($peca->stock > 0)
                         <form method="POST" action="{{ route('compras.store', $peca) }}" class="mt-6 flex flex-wrap items-center gap-3">
                             @csrf
@@ -46,6 +49,17 @@
                 <div class="mt-6 flex gap-3">
                     <a href="{{ route('admin.pecas.edit', $peca) }}" class="rounded bg-gray-900 text-white px-4 py-2">Editar</a>
                     <form method="POST" action="{{ route('admin.pecas.destroy', $peca) }}" onsubmit="return confirm('Eliminar esta peça?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="rounded bg-red-600 text-white px-4 py-2">Eliminar</button>
+                    </form>
+                </div>
+            @endif
+
+            @if (auth()->id() && ! auth()->user()->is_admin && $peca->user_id === auth()->id())
+                <div class="mt-6 flex gap-3">
+                    <a href="{{ route('vender.edit', $peca) }}" class="rounded bg-gray-900 text-white px-4 py-2">Editar</a>
+                    <form method="POST" action="{{ route('vender.destroy', $peca) }}" onsubmit="return confirm('Eliminar esta peça?')">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="rounded bg-red-600 text-white px-4 py-2">Eliminar</button>

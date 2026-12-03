@@ -33,6 +33,11 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    public function pecas()
+    {
+        return $this->hasMany(Peca::class);
+    }
+
     /**
      * Get the attributes that should be cast.
      *

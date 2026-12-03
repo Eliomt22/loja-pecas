@@ -11,7 +11,8 @@
         <a href="{{ route('admin.pecas.index') }}" class="nav-chip {{ request()->routeIs('admin.pecas.*') ? 'nav-chip-red' : '' }}">Gerir peças</a>
         <a href="{{ route('admin.compras') }}" class="nav-chip {{ request()->routeIs('admin.compras') ? 'nav-chip-red' : '' }}">Compras</a>
     @else
-        <a href="{{ route('compras.index') }}" class="nav-chip {{ request()->routeIs('compras.*') ? 'nav-chip-red' : '' }}">As minhas compras</a>
+        <a href="{{ route('vender.index') }}" class="nav-chip {{ request()->routeIs('vender.*') ? 'nav-chip-red' : '' }}">Vender</a>
+        <a href="{{ route('compras.index') }}" class="nav-chip {{ request()->routeIs('compras.*') ? 'nav-chip-red' : '' }}">Compras</a>
     @endif
     <a href="{{ route('profile.edit') }}" class="nav-chip">{{ Auth::user()->name }}</a>
     <form method="POST" action="{{ route('logout') }}">

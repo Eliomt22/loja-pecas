@@ -10,6 +10,7 @@ Projeto individual da unidade curricular de Aplicações Centradas em Redes. Apl
 - Destaque aleatório de uma peça nas páginas públicas
 - Autenticação com Laravel Breeze
 - Utilizadores autenticados podem comprar peças e consultar as suas compras
+- Clientes podem publicar peças para venda e editar ou eliminar apenas as suas (não podem comprar as próprias)
 - Administradores gerem peças e categorias (não efetuam compras)
 - Painel de administração com estatísticas, alertas de stock baixo, listagem de peças e compras dos clientes
 - Painel do cliente com resumo das suas compras

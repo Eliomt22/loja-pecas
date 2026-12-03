@@ -189,4 +189,53 @@ class LojaTest extends TestCase
 
         $this->get("/pecas/{$peca->id}")->assertOk()->assertSee('Mais em Travões');
     }
+
+    public function test_clientes_podem_vender_pecas_proprias(): void
+    {
+        $cliente = $this->cliente();
+        $outro = User::factory()->create();
+        $this->get('/vender')->assertRedirect('/login');
+
+        $this->actingAs($cliente)->get('/vender')->assertOk()->assertSee('Ainda não publicou nenhuma peça.');
+        $this->get('/vender/nova')->assertOk();
+        $this->post('/vender', $this->dados())->assertSessionHasNoErrors();
+
+        $peca = Peca::where('referencia', 'NOV-001')->firstOrFail();
+        $this->assertSame($cliente->id, $peca->user_id);
+        $this->get('/vender')->assertOk()->assertSee('NOV-001');
+        $this->get("/pecas/{$peca->id}")->assertOk()->assertSee('Vendido por Cliente Teste')->assertSee('Esta peça é sua.');
+
+        // Não pode comprar a própria peça
+        $this->post("/pecas/{$peca->id}/comprar", ['quantidade' => 1])->assertSessionHas('erro');
+        $this->assertSame(3, $peca->fresh()->stock);
+
+        $this->put("/vender/{$peca->id}", $this->dados(['nome' => 'Filtro do cliente']))->assertSessionHasNoErrors();
+        $this->assertSame('Filtro do cliente', $peca->fresh()->nome);
+
+        // Outro cliente não pode alterar nem eliminar, mas pode comprar
+        $this->actingAs($outro);
+        $this->get("/vender/{$peca->id}/editar")->assertForbidden();
+        $this->put("/vender/{$peca->id}", $this->dados())->assertForbidden();
+        $this->delete("/vender/{$peca->id}")->assertForbidden();
+        $this->post("/pecas/{$peca->id}/comprar", ['quantidade' => 1])->assertRedirect('/compras');
+
+        // Peças da loja não pertencem a ninguém
+        $loja = Peca::where('referencia', 'TRV-001')->first();
+        $this->actingAs($cliente)->get("/vender/{$loja->id}/editar")->assertForbidden();
+
+        $this->delete("/vender/{$peca->id}")->assertRedirect('/vender');
+        $this->assertNull($peca->fresh());
+    }
+
+    public function test_administrador_nao_usa_a_area_de_vendedor_mas_gere_tudo(): void
+    {
+        $this->actingAs($this->admin())->get('/vender')->assertForbidden();
+
+        $this->actingAs($this->cliente())->post('/vender', $this->dados())->assertSessionHasNoErrors();
+        $peca = Peca::where('referencia', 'NOV-001')->firstOrFail();
+
+        $this->actingAs($this->admin())->get('/admin/pecas?pesquisa=NOV-001')->assertOk()->assertSee('Cliente Teste');
+        $this->put("/admin/pecas/{$peca->id}", $this->dados(['nome' => 'Moderada']))->assertSessionHasNoErrors();
+        $this->delete("/admin/pecas/{$peca->id}")->assertRedirect('/pecas');
+    }
 }

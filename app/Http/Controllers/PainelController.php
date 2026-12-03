@@ -49,7 +49,7 @@ class PainelController extends Controller
         $pesquisa = trim((string) $request->query('pesquisa'));
         $stockBaixo = $request->boolean('stock_baixo');
 
-        $pecas = Peca::with('categoria')
+        $pecas = Peca::with('categoria', 'user')
             ->when($pesquisa !== '', function ($query) use ($pesquisa) {
                 $termo = '%'.$pesquisa.'%';
                 $query->where(fn ($q) => $q->where('nome', 'like', $termo)

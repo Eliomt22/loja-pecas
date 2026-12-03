@@ -6,6 +6,7 @@ use App\Http\Controllers\ContactoController;
 use App\Http\Controllers\PainelController;
 use App\Http\Controllers\PecaController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\VendedorController;
 use Illuminate\Support\Facades\Route;
 
 // Gestão (apenas administradores)
@@ -39,6 +40,15 @@ Route::get('/dashboard', [PainelController::class, 'index'])->middleware('auth')
 Route::middleware('auth')->group(function () {
     Route::get('/compras', [CompraController::class, 'index'])->name('compras.index');
     Route::post('/pecas/{peca}/comprar', [CompraController::class, 'store'])->name('compras.store');
+
+    Route::prefix('vender')->name('vender.')->group(function () {
+        Route::get('/', [VendedorController::class, 'index'])->name('index');
+        Route::get('/nova', [VendedorController::class, 'create'])->name('create');
+        Route::post('/', [VendedorController::class, 'store'])->name('store');
+        Route::get('/{peca}/editar', [VendedorController::class, 'edit'])->name('edit');
+        Route::put('/{peca}', [VendedorController::class, 'update'])->name('update');
+        Route::delete('/{peca}', [VendedorController::class, 'destroy'])->name('destroy');
+    });
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

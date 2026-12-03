@@ -20,7 +20,7 @@
     <div class="bg-white rounded-lg overflow-x-auto">
         <table class="w-full text-left">
             <thead>
-                <tr><th>Referência</th><th>Nome</th><th>Categoria</th><th>Preço</th><th>Stock</th><th>Ações</th></tr>
+                <tr><th>Referência</th><th>Nome</th><th>Categoria</th><th>Vendedor</th><th>Preço</th><th>Stock</th><th>Ações</th></tr>
             </thead>
             <tbody>
                 @forelse ($pecas as $peca)
@@ -28,6 +28,7 @@
                         <td>{{ $peca->referencia }}</td>
                         <td><a href="{{ route('pecas.show', $peca) }}" class="underline">{{ $peca->nome }}</a></td>
                         <td>{{ $peca->categoria->nome }}</td>
+                        <td>{{ $peca->user?->name ?? 'Loja' }}</td>
                         <td>{{ number_format($peca->preco, 2, ',', ' ') }} €</td>
                         <td class="font-semibold {{ $peca->stock <= $limite ? 'text-red-700' : '' }}">{{ $peca->stock }}</td>
                         <td>
@@ -42,7 +43,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6">Não foram encontradas peças.</td></tr>
+                    <tr><td colspan="7">Não foram encontradas peças.</td></tr>
                 @endforelse
             </tbody>
         </table>

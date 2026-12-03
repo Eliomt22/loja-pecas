@@ -30,6 +30,10 @@ class CompraController extends Controller
             'quantidade.min' => 'A quantidade mínima é 1.',
         ]);
 
+        if ($peca->user_id === $request->user()->id) {
+            return back()->with('erro', 'Não pode comprar as suas próprias peças.');
+        }
+
         // A transação impede que se venda mais do que existe em stock
         $comprou = DB::transaction(function () use ($request, $peca, $dados) {
             $atual = Peca::lockForUpdate()->findOrFail($peca->id);
