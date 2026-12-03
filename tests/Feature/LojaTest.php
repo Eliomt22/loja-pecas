@@ -238,4 +238,10 @@ class LojaTest extends TestCase
         $this->put("/admin/pecas/{$peca->id}", $this->dados(['nome' => 'Moderada']))->assertSessionHasNoErrors();
         $this->delete("/admin/pecas/{$peca->id}")->assertRedirect('/pecas');
     }
+
+    public function test_paginas_de_erro_em_portugues(): void
+    {
+        $this->get('/pecas/9999')->assertNotFound()->assertSee('Página não encontrada');
+        $this->actingAs($this->cliente())->get('/admin')->assertForbidden()->assertSee('Acesso negado');
+    }
 }

@@ -100,3 +100,16 @@ input:focus, select:focus, textarea:focus {
     line-height: 1.1;
     margin: 0.4rem 0 0.2rem;
 }
+
+/* Paginação */
+nav[role="navigation"] a,
+nav[role="navigation"] span[aria-disabled="true"] > span,
+nav[role="navigation"] span[aria-current="page"] > span {
+    border: 2px solid #0b0b0d !important;
+    font-weight: 700;
+}
+
+nav[role="navigation"] span[aria-current="page"] > span {
+    background-color: #d81b55 !important;
+    color: #fff !important;
+}
